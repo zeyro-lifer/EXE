@@ -1,28 +1,30 @@
-# Changelog
+# BE PREP — Changelog
 
-## 3.1.0 — Reliability and study quality
-- Hardened voice recording and speech-recognition lifecycle; stale callbacks are ignored after skipping.
-- Skip now aborts recognition, stops microphone tracks, clears playback and resets voice controls.
-- Added explicit experimental voice-lab notice and clearer browser/microphone error guidance.
-- Improved translation feedback caveats and added a local readiness estimate plus a date-based study plan.
-- All progress, plans, ratings and recordings remain local; no VPS, app-owned backend, database or cross-device sync added. Native browser speech recognition may use the browser vendor's own service depending on implementation.
+## 5.0.0 — Learning-first redesign
 
-## 3.0.1 — Voice Lab test mode
-- Added a clear experimental-mode notice and instructions to the speaking voice tasks.
-- Added a dedicated “Skip task” control to move to another speaking question when microphone access, recording, or speech recognition fails.
-- Improved error feedback for unsupported browsers and microphone/recognition failures.
-- Made recognized speech output text-safe.
-- Bumped the service-worker cache version so GitHub Pages clients can receive the update.
+- Reworked the entry experience around three clear actions: check knowledge, start studying, and take a trial exam.
+- Replaced the always-visible sidebar with one compact top-corner menu containing three spaces: Study, Exam, and Progress.
+- Added a persistent contextual sub-navigation strip inside each space; all existing learning pages remain reachable without returning to the home screen.
+- Added Unit-aware vocabulary filtering and a direct Unit → vocabulary cards transition. Opening cards independently from the home/menu starts with the complete 170-word course deck.
+- Added sequential and shuffled card order, plus objective card modes: multiple choice and typed Russian translation.
+- Each card accepts one answer per pass. A wrong answer is locked, the correct translation is shown, and the student moves forward; no self-rating or repeated guessing.
+- Added a local "Работа над ошибками" centre with Unit/type filters, attempt history, and a dedicated retry flow. A successful retry marks an error as mastered while retaining its history.
+- Added one-attempt checking to RU→EN translation practice and topical speaking questions; incorrect answers are recorded in the error centre.
+- Replaced self-marked “learned” buttons in the topic list with automatic answer checking.
+- Kept the Russian translation visible in the vocabulary glossary and added explicit Unit labels.
+- Removed self-rating controls from speaking readiness and retired the old self-rated flashcard flow from the visible interface.
+- Preserved the existing course dataset, local storage keys, L.E.X. WebLLM integration, PWA structure, exam simulator, and theme setting.
+- Updated app metadata and service-worker cache to 5.0.0.
 
+### Important limitations
 
-## 3.0.0 — 2026-12-26
-- Major feature release: personalized study planner and weak-Unit recommendations.
-- Added timed 10-minute training sessions and a five-task quick blitz.
-- Added scheduled spaced repetition: missed words return after 10 minutes; remembered words move through 1/3/7/14-day intervals.
-- Added favorites, XP levels, daily streak tracking and detailed per-Unit analytics.
-- Added translation accuracy, exam completion history and user self-assessed exam scores.
-- Added JSON backup, CSV statistics export and print-to-PDF.
-- Added optional on-device voice recording and browser speech recognition where supported; transcript keyword coverage is only an approximate content check, not phonetic scoring.
-- Added approximate reading difficulty labels, optional sound effects and PWA installation/offline caching.
-- Preserved local profile, existing exam materials, light/dark theme and mobile/desktop layout.
-- Achievements intentionally not included.
+- The automatic free-text checks remain heuristic; they cannot guarantee full semantic, grammatical, or pronunciation assessment.
+- Vocabulary Unit membership is assigned from the ordered topical blocks in the original vocabulary list and course glossary because the exported vocabulary objects did not contain Unit metadata. The mapping is explicit in `v5.js`.
+- Browser, microphone, and WebGPU behaviour still requires testing on the target devices and browsers. This build has been statically checked, not fully field-tested.
+
+## 4.1.0 — Practice feedback and exam scoring
+- Added topic-aware speaking practice, answer feedback, reading difficulty selection, and automatic estimated exam scoring.
+- Improved voice task lifecycle and manual fallback.
+
+## 4.0.0 — Local AI Tutor
+- Added the local WebLLM-based L.E.X. assistant with a deterministic course-search fallback.
